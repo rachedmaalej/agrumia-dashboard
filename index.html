@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Domaine Agrumia — Tableau de Pilotage Propriétaire</title>
+  <title>Domaine Agrumia — Tableau de Pilotage</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --cream:        #F7F2E8;
       --cream-dark:   #EDE6D3;
-      --cream-card:   #FDFAF4;
       --terra:        #C4623A;
       --terra-light:  #D9835E;
       --terra-pale:   rgba(196,98,58,0.09);
@@ -38,7 +37,6 @@
       min-height: 100vh;
     }
 
-    /* ── Grain overlay ── */
     body::after {
       content: '';
       position: fixed; inset: 0;
@@ -49,9 +47,7 @@
 
     .wrap { max-width: 1300px; margin: 0 auto; padding: 52px 48px 72px; }
 
-    /* ════════════════════════════════════════
-       HEADER
-    ════════════════════════════════════════ */
+    /* ════════════ HEADER ════════════ */
     .header {
       display: flex;
       align-items: flex-end;
@@ -62,7 +58,6 @@
       position: relative;
     }
 
-    /* Decorative citrus circle */
     .header::before {
       content: '⬤';
       position: absolute;
@@ -75,685 +70,594 @@
     }
 
     .brand-tag {
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 3.5px;
-      text-transform: uppercase;
-      color: var(--terra);
-      margin-bottom: 8px;
+      font-size: 9.5px; font-weight: 600;
+      letter-spacing: 3.5px; text-transform: uppercase;
+      color: var(--terra); margin-bottom: 8px;
     }
 
     .brand-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 300;
-      color: var(--olive);
-      letter-spacing: -1px;
-      line-height: 1;
+      font-size: 48px; font-weight: 300;
+      color: var(--olive); letter-spacing: -1px; line-height: 1;
     }
 
-    .brand-name em {
-      font-style: italic;
-      color: var(--terra);
-    }
+    .brand-name em { font-style: italic; color: var(--terra); }
 
     .brand-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      letter-spacing: 0.3px;
-      margin-top: 7px;
+      font-size: 11.5px; color: var(--text-muted);
+      letter-spacing: 0.3px; margin-top: 7px;
     }
 
     .header-right { text-align: right; }
 
     .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 14px; background: white;
+      border: 1px solid var(--border); border-radius: 24px;
+      font-size: 11px; color: var(--text-muted); margin-bottom: 20px;
     }
 
     .live-dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
+      width: 7px; height: 7px; border-radius: 50%;
       background: var(--sage);
       animation: blink 2.4s ease-in-out infinite;
     }
 
-    @keyframes blink {
-      0%,100% { opacity: 1; }
-      50%      { opacity: 0.35; }
-    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
 
     .countdown-wrap { text-align: right; }
 
     .countdown-label {
-      font-size: 9.5px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+      font-size: 9.5px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;
     }
 
     .countdown-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 52px;
-      font-weight: 400;
-      color: var(--terra);
-      line-height: 1;
+      font-size: 52px; font-weight: 400; color: var(--terra); line-height: 1;
     }
 
     .countdown-unit {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      color: var(--terra);
-      font-style: italic;
+      font-size: 20px; color: var(--terra); font-style: italic;
     }
 
-    .countdown-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
+    .countdown-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
 
-    /* ════════════════════════════════════════
-       DATA NOTE BANNER
-    ════════════════════════════════════════ */
+    /* ════════════ BANNER ════════════ */
     .banner-note {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      display: flex; align-items: center; gap: 10px;
       background: var(--gold-pale);
       border: 1px solid rgba(201,168,76,0.25);
-      border-radius: 10px;
-      padding: 11px 18px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-bottom: 36px;
+      border-radius: 10px; padding: 11px 18px;
+      font-size: 11.5px; color: var(--text-muted); margin-bottom: 36px;
     }
-
     .banner-note svg { flex-shrink: 0; color: var(--gold); }
 
-    /* ════════════════════════════════════════
-       STATUS STRIP — 4 top metrics
-    ════════════════════════════════════════ */
+    /* ════════════ STATUS STRIP ════════════ */
     .status-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: var(--border-light);
-      gap: 1px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 40px;
+      display: grid; grid-template-columns: repeat(4,1fr);
+      background: var(--border-light); gap: 1px;
+      border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; margin-bottom: 40px;
     }
 
-    .s-cell {
-      background: white;
-      padding: 22px 26px;
-    }
+    .s-cell { background: white; padding: 22px 26px; }
 
     .s-label {
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 10px;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 10px;
     }
 
     .s-big {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      font-weight: 400;
-      color: var(--olive);
-      line-height: 1;
-      margin-bottom: 6px;
+      font-size: 30px; font-weight: 400;
+      color: var(--olive); line-height: 1; margin-bottom: 6px;
     }
 
     .s-big span { font-size: 16px; color: var(--text-muted); }
-
     .s-sub { font-size: 11px; color: var(--text-muted); }
 
-    /* ════════════════════════════════════════
-       PILLS / STATUS BADGES
-    ════════════════════════════════════════ */
+    .s-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; color: var(--terra); text-decoration: none;
+      font-weight: 500; margin-top: 4px; transition: opacity .15s;
+    }
+    .s-link:hover { opacity: .72; text-decoration: underline; }
+
+    /* ════════════ PILLS ════════════ */
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 12px;
-      border-radius: 24px;
-      font-size: 10.5px;
-      font-weight: 500;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 12px; border-radius: 24px;
+      font-size: 10.5px; font-weight: 500;
     }
-    .pill::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    .pill::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+    .pill.green { background:var(--sage-pale);  color:var(--sage);  }
+    .pill.amber { background:var(--amber-pale); color:var(--amber); }
+    .pill.red   { background:var(--rose-pale);  color:var(--rose);  }
+    .pill.muted { background:rgba(28,43,28,.07); color:var(--text-muted); }
 
-    .pill.green { background: var(--sage-pale);  color: var(--sage);  }
-    .pill.amber { background: var(--amber-pale); color: var(--amber); }
-    .pill.red   { background: var(--rose-pale);  color: var(--rose);  }
-
-    /* ════════════════════════════════════════
-       SECTION HEADERS
-    ════════════════════════════════════════ */
+    /* ════════════ SECTION HEADERS ════════════ */
     .sec-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 22px;
+      display: flex; align-items: center;
+      gap: 14px; margin-bottom: 22px;
     }
-
     .sec-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 23px;
-      font-weight: 500;
-      color: var(--olive);
-      white-space: nowrap;
+      font-size: 23px; font-weight: 500;
+      color: var(--olive); white-space: nowrap;
     }
-
-    .sec-line { flex: 1; height: 1px; background: var(--border); }
-
-    .sec-aside { font-size: 11px; color: var(--terra); font-weight: 500; white-space: nowrap; }
-
+    .sec-line { flex:1; height:1px; background:var(--border); }
+    .sec-aside { font-size:11px; color:var(--terra); font-weight:500; white-space:nowrap; }
     .sec-mb { margin-bottom: 44px; }
 
-    /* ════════════════════════════════════════
-       DECISIONS — top priority
-    ════════════════════════════════════════ */
-    .decision {
-      background: white;
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--terra);
-      border-radius: 10px;
-      padding: 18px 22px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 18px;
-    }
-
-    .decision.mild { border-left-color: var(--amber); }
-
-    .decision-icon {
-      width: 38px; height: 38px;
-      border-radius: 50%;
-      background: var(--terra-pale);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    .decision.mild .decision-icon { background: var(--amber-pale); }
-
-    .decision-body { flex: 1; }
-
-    .decision-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 5px;
-    }
-
-    .decision-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .urgency {
-      font-size: 10px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 20px;
-      white-space: nowrap;
-    }
-
-    .urgency.now { background: var(--rose-pale);  color: var(--rose); }
-    .urgency.wk  { background: var(--amber-pale); color: var(--amber); }
-
-    .decision-desc { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
-
-    /* ════════════════════════════════════════
-       GRID LAYOUTS
-    ════════════════════════════════════════ */
-    .g2 { display: grid; grid-template-columns: 1fr 1fr;          gap: 22px; margin-bottom: 22px; }
-    .g3 { display: grid; grid-template-columns: repeat(3,1fr);    gap: 22px; margin-bottom: 22px; }
-    .g4 { display: grid; grid-template-columns: repeat(4,1fr);    gap: 20px; margin-bottom: 22px; }
-
-    /* ════════════════════════════════════════
-       CARDS
-    ════════════════════════════════════════ */
+    /* ════════════ CARDS ════════════ */
     .card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 26px;
-      position: relative;
-      overflow: hidden;
+      background: white; border: 1px solid var(--border);
+      border-radius: 13px; padding: 26px;
+      position: relative; overflow: hidden;
     }
-
-    .card-accent {
-      position: absolute;
-      top: 0; left: 0;
-      width: 3px; height: 100%;
-    }
-    .ca-terra  { background: var(--terra); }
-    .ca-gold   { background: var(--gold); }
-    .ca-sage   { background: var(--sage); }
-    .ca-amber  { background: var(--amber); }
-    .ca-olive  { background: var(--olive-mid); }
+    .card-accent { position:absolute; top:0; left:0; width:3px; height:100%; }
+    .ca-terra  { background: var(--terra);    }
+    .ca-gold   { background: var(--gold);     }
+    .ca-sage   { background: var(--sage);     }
+    .ca-amber  { background: var(--amber);    }
+    .ca-olive  { background: var(--olive-mid);}
 
     .card-title {
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 18px;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 18px;
     }
 
-    /* ════════════════════════════════════════
-       BUDGET
-    ════════════════════════════════════════ */
-    .budget-pair {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 20px; margin-bottom: 24px;
-    }
+    /* ════════════ GRIDS ════════════ */
+    .g2 { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:22px; }
+    .g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-bottom:22px; }
 
-    .b-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 36px;
-      font-weight: 400;
-      color: var(--olive);
-      line-height: 1;
-    }
-
-    .b-unit { font-size: 15px; color: var(--text-muted); margin-left: 3px; }
-
-    .b-lbl {
-      font-size: 10px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .bbar-wrap { margin-bottom: 16px; }
-
-    .bbar-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      align-items: center;
-    }
-
-    .bbar-meta strong { color: var(--text); font-weight: 600; }
-
-    .bbar-dot {
-      display: inline-block;
-      width: 8px; height: 8px;
-      border-radius: 2px;
-      margin-right: 5px;
-    }
-
-    .track {
-      height: 7px;
-      background: var(--cream-dark);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .fill {
-      height: 100%;
-      border-radius: 4px;
-      width: 0;
-      transition: width 1.6s cubic-bezier(0.4,0,0.2,1);
-    }
-
-    .fill-terra { background: var(--terra); }
-    .fill-gold  { background: var(--gold); }
-    .fill-sage  { background: var(--sage); }
-
-    /* Bar chart */
-    .barchart {
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-      height: 90px;
-    }
-
-    .barcol {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      height: 100%;
-      justify-content: flex-end;
-    }
-
-    .barblock {
-      width: 100%;
-      border-radius: 4px 4px 0 0;
-      transition: height 1.8s cubic-bezier(0.4,0,0.2,1);
-    }
-
-    .barcol-label { font-size: 8.5px; color: var(--text-muted); text-align: center; letter-spacing: 0.5px; }
-
-    /* ════════════════════════════════════════
-       PILLAR CARDS
-    ════════════════════════════════════════ */
-    .pillar-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 22px;
-    }
-
-    .p-icon { font-size: 26px; margin-bottom: 12px; }
-
-    .p-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 500;
-      color: var(--olive);
-      margin-bottom: 2px;
-    }
-
-    .p-sub {
-      font-size: 9.5px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .p-prog-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .p-prog-row strong { color: var(--text); font-weight: 600; }
-
-    .p-track {
-      height: 5px;
-      background: var(--cream-dark);
-      border-radius: 3px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .p-fill {
-      height: 100%;
-      border-radius: 3px;
-      width: 0;
-      transition: width 1.9s cubic-bezier(0.4,0,0.2,1);
-    }
-
-    .p-next {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      border-top: 1px solid var(--cream-dark);
-      padding-top: 12px;
-      line-height: 1.5;
-    }
-
-    .p-next strong { color: var(--text); font-weight: 500; }
-
-    /* ════════════════════════════════════════
-       MILESTONE LIST
-    ════════════════════════════════════════ */
-    .m-list { display: flex; flex-direction: column; }
-
-    .m-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--cream-dark);
-    }
-
-    .m-item:last-child { border-bottom: none; }
-
-    .m-date { min-width: 52px; text-align: center; }
-
-    .m-day {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      font-weight: 400;
-      color: var(--olive);
-      line-height: 1;
-    }
-
-    .m-mon {
-      font-size: 9px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .m-vline { width: 1px; height: 36px; background: var(--border); flex-shrink: 0; }
-
-    .m-body { flex: 1; }
-
-    .m-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
-
-    .m-desc { font-size: 11px; color: var(--text-muted); }
-
-    /* ════════════════════════════════════════
-       READINESS LISTS
-    ════════════════════════════════════════ */
-    .r-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--cream-dark);
-    }
-
-    .r-item:last-child { border-bottom: none; }
-
-    .r-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .r-dot.g { background: var(--sage); }
-    .r-dot.a { background: var(--amber); }
-    .r-dot.r { background: var(--rose); }
-
-    .r-lbl { flex: 1; font-size: 12px; color: var(--text); }
-
-    .r-status { font-size: 10.5px; color: var(--text-muted); font-weight: 500; }
-
-    /* ════════════════════════════════════════
-       TIMELINE ROW
-    ════════════════════════════════════════ */
-    .tl-row {
-      display: flex;
-      justify-content: space-between;
-      position: relative;
-      padding: 28px 10px 10px;
-    }
-
-    .tl-track {
-      position: absolute;
-      top: 35px; left: 10px; right: 10px;
-      height: 2px;
-      background: var(--cream-dark);
-    }
-
-    .tl-progress {
-      position: absolute;
-      top: 0; left: 0;
-      height: 100%;
-      width: 18%;
-      background: var(--terra);
-      border-radius: 1px;
-    }
-
-    .tl-node { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-
-    .tl-dot {
-      width: 14px; height: 14px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      background: var(--cream);
-      position: relative;
-      z-index: 2;
-    }
-
-    .tl-dot.done    { background: var(--sage);  border-color: var(--sage); }
-    .tl-dot.current { background: var(--terra); border-color: var(--terra); box-shadow: 0 0 0 5px var(--terra-pale); }
-    .tl-dot.key     { width: 18px; height: 18px; border-color: var(--gold); }
-
-    .tl-lbl {
-      font-size: 9.5px;
-      color: var(--text-muted);
-      text-align: center;
-      line-height: 1.3;
-    }
-
-    .tl-lbl.active  { color: var(--terra); font-weight: 600; }
-    .tl-lbl.key     { color: var(--gold);  font-weight: 600; }
-
-    .tl-date { font-size: 9px; color: var(--text-muted); text-align: center; }
-
-    /* ════════════════════════════════════════
-       GOLD RULE
-    ════════════════════════════════════════ */
+    /* ════════════ GOLD RULE ════════════ */
     .gold-rule {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: 0.5;
-      margin: 10px 0 18px;
+      height:1px;
+      background: linear-gradient(90deg,transparent,var(--gold),transparent);
+      opacity:.5; margin:10px 0 18px;
     }
 
-    /* ════════════════════════════════════════
-       WEEKLY PULSE
-    ════════════════════════════════════════ */
+    /* ═══════════════════════════════════════
+       I. CE QUI S'EST PASSÉ CETTE SEMAINE
+    ═══════════════════════════════════════ */
     .pulse-card {
       background: var(--olive);
       border-radius: 13px;
-      padding: 26px 32px;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 32px;
-      align-items: start;
+      padding: 30px 36px;
       margin-bottom: 40px;
     }
 
+    .pulse-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 0;
+    }
+
     .pulse-label {
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 5px;
     }
 
     .pulse-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 300;
-      color: white;
-      font-style: italic;
-      line-height: 1.4;
+      font-size: 22px; font-weight: 300;
+      color: white; font-style: italic;
     }
 
-    .pulse-events { list-style: none; }
-
-    .pulse-event {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      font-size: 12px;
-      color: rgba(255,255,255,0.72);
+    .pulse-hint {
+      font-size: 9px; color: rgba(255,255,255,.25);
+      letter-spacing: .5px;
+      display: flex; align-items: center; gap: 5px;
     }
 
-    .pulse-event:last-child { border-bottom: none; }
-
-    .pulse-event-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      margin-top: 5px;
-      flex-shrink: 0;
+    .pulse-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
     }
 
-    /* ════════════════════════════════════════
-       FOOTER
-    ════════════════════════════════════════ */
-    .footer {
-      margin-top: 52px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .pulse-pillar {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
     }
 
-    .footer-left { font-size: 11px; color: var(--text-muted); line-height: 1.7; }
+    .pulse-pillar:nth-child(odd)  { padding-right: 28px; border-right: 1px solid rgba(255,255,255,.06); }
+    .pulse-pillar:nth-child(even) { padding-left: 28px; }
+    /* Last two items: remove bottom border */
+    .pulse-pillar:nth-last-child(-n+2) { border-bottom: none; }
 
-    .footer-right {
+    .pulse-pillar-wide {
+      grid-column: 1 / -1;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .ptag {
+      font-size: 8.5px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .ptag-agrumia { color: var(--gold); }
+    .ptag-sejour  { color: var(--terra-light); }
+    .ptag-detente { color: #7BB87B; }
+    .ptag-deguste { color: #D4A857; }
+    .ptag-evader  { color: rgba(255,255,255,.4); }
+
+    /* ════════════ EDITABLE ZONES ════════════ */
+    [contenteditable] { outline: none; }
+
+    .ez {
+      min-height: 32px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      border: 1px dashed transparent;
+      line-height: 1.65;
+      transition: border-color .2s, background .2s;
+      cursor: text;
+    }
+
+    /* Light background */
+    .ez-l { font-size: 12px; color: var(--text-muted); }
+    .ez-l:hover { border-color: rgba(196,98,58,.2); }
+    .ez-l:focus { border-color: rgba(196,98,58,.38); background: rgba(196,98,58,.02); }
+    .ez-l[data-ph]:empty::before { content: attr(data-ph); font-style:italic; color:rgba(138,126,120,.45); pointer-events:none; }
+
+    /* Dark background (olive card) */
+    .ez-d { font-size: 12px; color: rgba(255,255,255,.65); }
+    .ez-d:hover { border-color: rgba(255,255,255,.14); }
+    .ez-d:focus { border-color: rgba(255,255,255,.24); background: rgba(255,255,255,.04); }
+    .ez-d[data-ph]:empty::before { content: attr(data-ph); font-style:italic; color:rgba(255,255,255,.22); pointer-events:none; }
+
+    /* ═══════════════════════════════════════
+       II. ACTION REQUISE — CHECKLISTS
+    ═══════════════════════════════════════ */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .action-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: 13px; padding: 24px 24px 16px;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+
+    .ac-header { margin-bottom: 14px; }
+
+    .ac-label {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .ac-count {
+      font-size: 11px; color: var(--text-muted);
+      margin-top: 3px; min-height: 16px;
+    }
+
+    /* Checklist items */
+    .check-item {
+      display: flex; align-items: flex-start; gap: 11px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+
+    .check-item:last-of-type { border-bottom: none; }
+
+    .chk {
+      appearance: none; -webkit-appearance: none;
+      width: 15px; height: 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 4px; cursor: pointer;
+      flex-shrink: 0; margin-top: 2px;
+      transition: all .15s; background: white;
+    }
+
+    .chk:checked {
+      background: var(--sage); border-color: var(--sage);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.5l2 2 4-4' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 10px;
+    }
+
+    .chk:hover { border-color: var(--terra); }
+
+    .check-body { flex: 1; min-width: 0; }
+
+    .check-row {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 8px; margin-bottom: 3px;
+    }
+
+    .check-title {
+      font-size: 12px; font-weight: 500;
+      color: var(--text); line-height: 1.4; cursor: pointer;
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through; color: var(--text-muted);
+    }
+
+    .utag {
+      font-size: 9px; font-weight: 600;
+      padding: 2px 9px; border-radius: 12px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .utag.u { background: var(--rose-pale);  color: var(--rose);  }
+    .utag.w { background: var(--amber-pale); color: var(--amber); }
+    .utag.g { background: var(--sage-pale);  color: var(--sage);  }
+
+    .check-note { margin-top: 5px; }
+
+    /* Meeting-specific */
+    .meeting-proposed {
+      font-size: 11px; color: var(--text-muted);
+      font-style: italic; margin-bottom: 7px;
+    }
+
+    .meeting-btns { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px; }
+
+    .btn-meet {
+      padding: 3px 11px; border-radius: 20px;
+      font-size: 10px; border: 1.5px solid;
+      cursor: pointer; font-family: 'Outfit', sans-serif;
+      font-weight: 500; transition: all .15s; background: white;
+    }
+
+    .btn-meet.c { border-color:var(--sage);  color:var(--sage);  }
+    .btn-meet.c:hover, .btn-meet.c.active { background:var(--sage);  color:white; }
+    .btn-meet.r { border-color:var(--rose);  color:var(--rose);  }
+    .btn-meet.r:hover, .btn-meet.r.active { background:var(--rose);  color:white; }
+    .btn-meet.k { border-color:var(--amber); color:var(--amber); }
+    .btn-meet.k:hover, .btn-meet.k.active { background:var(--amber); color:white; }
+
+    .counter-zone { display:none; margin-bottom:5px; }
+
+    .counter-input {
+      width: 100%; padding: 6px 10px; font-size: 11px;
+      border: 1px solid var(--border); border-radius: 6px;
+      font-family: 'Outfit', sans-serif; color: var(--text);
+      background: var(--cream); outline: none;
+    }
+    .counter-input:focus { border-color: var(--terra); }
+
+    /* Add item button */
+    .add-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 10px 0 0; font-size: 10.5px;
+      color: var(--text-muted); cursor: pointer;
+      border: none; background: none;
+      font-family: 'Outfit', sans-serif;
+      transition: color .15s;
+      border-top: 1px dashed var(--cream-dark);
+      margin-top: 8px; width: 100%;
+    }
+    .add-btn:hover { color: var(--terra); }
+
+    /* ═══════════════════════════════════════
+       III a. INVESTISSEMENT PLACEHOLDER
+    ═══════════════════════════════════════ */
+    .invest-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: 13px; padding: 28px 30px;
+      position: relative; overflow: hidden;
+      margin-bottom: 22px;
+      display: flex; align-items: flex-start; gap: 32px;
+    }
+
+    .invest-left { flex: 1; }
+    .invest-right { flex-shrink: 0; }
+
+    .invest-desc {
+      font-size: 12.5px; color: var(--text-muted);
+      line-height: 1.7; max-width: 520px;
+      margin-bottom: 16px;
+    }
+
+    .invest-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 18px;
+      background: var(--cream); border: 1px solid var(--border);
+      border-radius: 8px; font-size: 11.5px; font-weight: 500;
+      color: var(--terra); text-decoration: none;
+      transition: background .15s;
+    }
+    .invest-link:hover { background: var(--cream-dark); }
+
+    /* ═══════════════════════════════════════
+       III b. PILLAR CARDS (narrative)
+    ═══════════════════════════════════════ */
+    .pillar-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: 13px; padding: 22px;
+    }
+
+    .pillar-card.dim { opacity: .6; }
+
+    .p-icon { font-size: 24px; margin-bottom: 9px; }
+
+    .p-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 15px;
-      font-style: italic;
+      font-size: 20px; font-weight: 500;
+      color: var(--olive); margin-bottom: 2px;
+    }
+
+    .p-sub {
+      font-size: 9.5px; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .p-status-row {
+      display: flex; align-items: center;
+      justify-content: space-between; margin-bottom: 14px;
+    }
+
+    .p-active-tag {
+      font-size: 8.5px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
       color: var(--terra);
     }
 
-    /* ════════════════════════════════════════
-       ANIMATIONS
-    ════════════════════════════════════════ */
+    .p-narr-label {
+      font-size: 8px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--text-muted);
+      border-top: 1px solid var(--cream-dark);
+      padding-top: 12px; margin-bottom: 6px;
+    }
+
+    /* Agrumia overarching card */
+    .pillar-agrumia {
+      background: var(--olive);
+      border-radius: 13px; padding: 28px 32px;
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 32px; margin-bottom: 22px;
+    }
+
+    .pillar-agrumia .p-name { color: white; }
+    .pillar-agrumia .p-sub  { color: var(--gold); margin-bottom: 14px; }
+    .pillar-agrumia .p-narr-label {
+      color: rgba(255,255,255,.3);
+      border-color: rgba(255,255,255,.08);
+    }
+
+    /* ═══════════════════════════════════════
+       IV a. JALONS CRITIQUES
+    ═══════════════════════════════════════ */
+    .m-list  { display:flex; flex-direction:column; }
+
+    .m-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .m-item:last-child { border-bottom: none; }
+
+    .m-date { min-width: 44px; text-align: center; flex-shrink: 0; }
+
+    .m-day {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 400;
+      color: var(--olive); line-height: 1;
+    }
+
+    .m-mon {
+      font-size: 8.5px; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+
+    .m-vline { width:1px; height:34px; background:var(--border); flex-shrink:0; margin-top:4px; }
+
+    .m-body  { flex: 1; }
+    .m-title { font-size:12.5px; font-weight:500; color:var(--text); margin-bottom:2px; }
+    .m-desc  { font-size:11px; color:var(--text-muted); }
+
+    .m-resp-wrap { display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0; }
+
+    .m-resp {
+      font-size: 9.5px; padding: 3px 10px; border-radius: 12px;
+      background: var(--cream-dark); color: var(--text-muted);
+      font-weight: 500; white-space: nowrap; text-align: right;
+    }
+
+    .m-resp strong { color: var(--terra); }
+
+    /* ═══════════════════════════════════════
+       IV b. JALONS ACCOMPLIS (editable)
+    ═══════════════════════════════════════ */
+    .accompli-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .accompli-item:last-of-type { border-bottom: none; }
+
+    .acc-date-in, .acc-title-in {
+      border: 1px dashed transparent;
+      padding: 3px 6px; border-radius: 4px;
+      font-family: 'Outfit', sans-serif; outline: none;
+      background: transparent; transition: border-color .15s;
+    }
+
+    .acc-date-in {
+      width: 88px; font-size: 10.5px; color: var(--text-muted);
+    }
+
+    .acc-title-in {
+      flex: 1; font-size: 12.5px; font-weight: 500; color: var(--text);
+    }
+
+    .acc-date-in:hover, .acc-date-in:focus,
+    .acc-title-in:hover, .acc-title-in:focus {
+      border-color: var(--border); background: white;
+    }
+
+    .del-btn {
+      background: none; border: none; color: var(--text-muted);
+      cursor: pointer; font-size: 13px; padding: 2px 5px;
+      border-radius: 4px; transition: all .15s;
+      opacity: 0;
+    }
+    .accompli-item:hover .del-btn { opacity: 1; }
+    .del-btn:hover { background: var(--rose-pale); color: var(--rose); }
+
+    .empty-state {
+      text-align: center; padding: 28px 0;
+      font-size: 12px; color: var(--text-muted); font-style: italic;
+    }
+
+    /* ════════════ FOOTER ════════════ */
+    .footer {
+      margin-top: 52px; padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-left { font-size: 11px; color: var(--text-muted); line-height: 1.7; }
+    .footer-right {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px; font-style: italic; color: var(--terra);
+    }
+
+    /* ════════════ ANIMATIONS ════════════ */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from { opacity:0; transform:translateY(12px); }
+      to   { opacity:1; transform:translateY(0); }
     }
 
-    .card, .pillar-card, .decision, .status-strip, .pulse-card {
-      animation: fadeUp 0.55s ease both;
+    .card, .pillar-card, .action-card, .invest-card,
+    .status-strip, .pulse-card, .pillar-agrumia {
+      animation: fadeUp .55s ease both;
     }
 
-    /* stagger delays */
-    .card:nth-child(1)  { animation-delay: 0.05s; }
-    .card:nth-child(2)  { animation-delay: 0.12s; }
-    .card:nth-child(3)  { animation-delay: 0.19s; }
-    .decision:nth-child(1) { animation-delay: 0.05s; }
-    .decision:nth-child(2) { animation-delay: 0.12s; }
-    .decision:nth-child(3) { animation-delay: 0.19s; }
-    .pillar-card:nth-child(1) { animation-delay: 0.05s; }
-    .pillar-card:nth-child(2) { animation-delay: 0.12s; }
-    .pillar-card:nth-child(3) { animation-delay: 0.19s; }
-    .pillar-card:nth-child(4) { animation-delay: 0.26s; }
+    .card:nth-child(1)       { animation-delay:.05s; }
+    .card:nth-child(2)       { animation-delay:.12s; }
+    .action-card:nth-child(1){ animation-delay:.05s; }
+    .action-card:nth-child(2){ animation-delay:.11s; }
+    .action-card:nth-child(3){ animation-delay:.17s; }
+    .action-card:nth-child(4){ animation-delay:.23s; }
+    .pillar-card:nth-child(1){ animation-delay:.05s; }
+    .pillar-card:nth-child(2){ animation-delay:.12s; }
+    .pillar-card:nth-child(3){ animation-delay:.19s; }
+    .pillar-card:nth-child(4){ animation-delay:.26s; }
   </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- ══════════════════════════════════════════════
-       HEADER
-  ══════════════════════════════════════════════ -->
+  <!-- ══════════════════════ HEADER ══════════════════════ -->
   <header class="header">
     <div>
       <div class="brand-tag">Tableau de Pilotage — Vue Propriétaire</div>
@@ -763,37 +667,37 @@
     <div class="header-right">
       <div class="live-badge">
         <span class="live-dot"></span>
-        Mis à jour par Elyssa &nbsp;·&nbsp; 24 avril 2026
+        Mis à jour par Elyssa &nbsp;·&nbsp; <span id="today-date"></span>
       </div>
       <div class="countdown-wrap">
-        <div class="countdown-label">Ouverture restaurant dans</div>
-        <div class="countdown-num">158 <span class="countdown-unit">jours</span></div>
-        <div class="countdown-sub">Cible : Septembre 2026 · Ouverture complète Q1 2027</div>
+        <div class="countdown-label">Fin du chantier Restaurant dans</div>
+        <div class="countdown-num"><span id="cdown">—</span> <span class="countdown-unit">jours</span></div>
+        <div class="countdown-sub">Cible : 15 septembre 2026 · Ouverture complète Q1 2027</div>
       </div>
     </div>
   </header>
 
-  <!-- Banner note -->
+  <!-- Banner -->
   <div class="banner-note">
     <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
     </svg>
-    Données illustratives basées sur l'état du projet au 24 avril 2026 — à connecter aux sources Notion et aux tableaux financiers pour mise à jour automatique chaque vendredi.
+    Tableau éditable — cliquez sur n'importe quel champ pour modifier. Checklists, notes et jalons accomplis sont sauvegardés automatiquement dans votre navigateur.
   </div>
 
-  <!-- ══════════════════════════════════════════════
-       STATUS STRIP
-  ══════════════════════════════════════════════ -->
+  <!-- ══════════════════════ STATUS STRIP ══════════════════════ -->
   <div class="status-strip">
     <div class="s-cell">
       <div class="s-label">Phase actuelle</div>
-      <div class="s-big" style="font-size:19px; margin-bottom:8px;">Fondation & Chantier</div>
+      <div class="s-big" style="font-size:18px;margin-bottom:8px;">Fondation & Chantier</div>
       <span class="pill amber">En construction</span>
     </div>
     <div class="s-cell">
-      <div class="s-label">Budget total engagé</div>
-      <div class="s-big">68<span>%</span></div>
-      <div class="s-sub">du budget total approuvé</div>
+      <div class="s-label">Suivi investissement</div>
+      <div class="s-big" style="font-size:15px;margin-bottom:6px;color:var(--text-muted);">Google Sheets</div>
+      <a class="s-link" href="https://docs.google.com/spreadsheets/d/1KAwKfXzO7M3fsYTfOcoG6a07qK9hQ3GgdLNWWkQkiwA/edit?usp=sharing" target="_blank">
+        ↗ Ouvrir le fichier
+      </a>
     </div>
     <div class="s-cell">
       <div class="s-label">Jalons complétés</div>
@@ -801,346 +705,409 @@
       <span class="pill amber">Phase 1 en cours</span>
     </div>
     <div class="s-cell">
-      <div class="s-label">Points nécessitant attention</div>
-      <div class="s-big" style="font-size:19px; margin-bottom:8px;">Attention requise</div>
-      <span class="pill amber">3 décisions ouvertes</span>
+      <div class="s-label">Actions en attente</div>
+      <div class="s-big" id="strip-count">—</div>
+      <div class="s-sub" id="strip-label">items non traités</div>
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════════════
-       WEEKLY PULSE
-  ══════════════════════════════════════════════ -->
-  <div class="pulse-card">
-    <div>
-      <div class="pulse-label">Pulse de la semaine</div>
-      <div class="pulse-title" style="max-width:220px;">Ce qui s'est passé<br>cette semaine.</div>
+  <!-- ══════════════════════════════════════════════════════
+       I. CE QUI S'EST PASSÉ CETTE SEMAINE
+  ══════════════════════════════════════════════════════ -->
+  <div class="sec-mb">
+    <div class="sec-head">
+      <div class="sec-title">Ce qui s'est passé cette semaine</div>
+      <div class="sec-line"></div>
+      <div class="sec-aside" style="color:var(--text-muted);font-style:italic;font-size:10px;">Éditable — cliquer pour écrire</div>
     </div>
-    <ul class="pulse-events">
-      <li class="pulse-event">
-        <span class="pulse-event-dot" style="background: var(--sage);"></span>
-        Tournage Phase I terminé — Jardins & orangers filmés et photographiés le 24 avril. Contenu disponible pour Instagram.
-      </li>
-      <li class="pulse-event">
-        <span class="pulse-event-dot" style="background: var(--sage);"></span>
-        Domaines domaineagrumia.tn &amp; .com validés et enregistrés le 23 avril.
-      </li>
-      <li class="pulse-event">
-        <span class="pulse-event-dot" style="background: var(--sage);"></span>
-        Scope digital Phase I finalisé : 8 pages, 2 systèmes de réservation, Konnect + Stripe. Rached (DataSurf) en attente de signature.
-      </li>
-      <li class="pulse-event">
-        <span class="pulse-event-dot" style="background: var(--amber);"></span>
-        Logo : 3ème soumission reçue de l'agence. Réunion de décision le lundi 28 avril — présence requise.
-      </li>
-      <li class="pulse-event">
-        <span class="pulse-event-dot" style="background: var(--amber);"></span>
-        Suivi investissement mis à jour (23 avr). Derniers devis en cours de traitement.
-      </li>
-    </ul>
+
+    <div class="pulse-card">
+      <div class="pulse-header">
+        <div>
+          <div class="pulse-label">Semaine du <span id="week-date"></span></div>
+          <div class="pulse-title">Récapitulatif par pilier</div>
+        </div>
+        <div class="pulse-hint">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          Cliquer sur un champ pour modifier
+        </div>
+      </div>
+
+      <div class="pulse-grid">
+        <div class="pulse-pillar-wide">
+          <div class="ptag ptag-agrumia">🍋 Domaine Agrumia — Général</div>
+          <div class="ez ez-d" contenteditable="true" data-key="p-agrumia"
+               data-ph="Updates de la semaine — logo, site web, réunions générales, identité visuelle…"></div>
+        </div>
+
+        <div class="pulse-pillar">
+          <div class="ptag ptag-sejour">🏡 Séjourner — Dar Saad</div>
+          <div class="ez ez-d" contenteditable="true" data-key="p-sejour"
+               data-ph="Chantier Dar Saad, devis linge et vaisselles, état d'avancement…"></div>
+        </div>
+
+        <div class="pulse-pillar">
+          <div class="ptag ptag-detente">🧖 Se Détendre — Wellness</div>
+          <div class="ez ez-d" contenteditable="true" data-key="p-detente"
+               data-ph="Rénovation wellness, devis en cours, validation de l'offre…"></div>
+        </div>
+
+        <div class="pulse-pillar">
+          <div class="ptag ptag-deguste">🍽 Déguster — Restaurant</div>
+          <div class="ez ez-d" contenteditable="true" data-key="p-deguste"
+               data-ph="Prochaines étapes restaurant — réunion du 18 mai avec le restaurateur…"></div>
+        </div>
+
+        <div class="pulse-pillar">
+          <div class="ptag ptag-evader">🌿 S'Évader — Événements & Retraites</div>
+          <div class="ez ez-d" contenteditable="true" data-key="p-evader"
+               data-ph="Idées et réunions en cours pour les événements, retraites, team building…"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- ══════════════════════════════════════════════
-       DECISIONS REQUISES — section prioritaire
-  ══════════════════════════════════════════════ -->
+  <!-- ══════════════════════════════════════════════════════
+       II. ACTION REQUISE
+  ══════════════════════════════════════════════════════ -->
   <div class="sec-mb">
     <div class="sec-head">
       <div class="sec-title">Ce qui attend votre décision</div>
       <div class="sec-line"></div>
-      <div class="sec-aside">3 points ouverts</div>
+      <div class="sec-aside">Section prioritaire</div>
     </div>
 
-    <div class="decision">
-      <div class="decision-icon">🎨</div>
-      <div class="decision-body">
-        <div class="decision-row">
-          <div class="decision-title">Logo Agrumia — Validation finale</div>
-          <div class="urgency now">Lundi 28 avril</div>
+    <div class="action-grid">
+
+      <!-- DEVIS À REVOIR -->
+      <div class="action-card">
+        <div class="card-accent ca-amber"></div>
+        <div class="ac-header">
+          <div class="ac-label">Devis à revoir</div>
+          <div class="ac-count" id="cnt-devis"></div>
         </div>
-        <div class="decision-desc">3ème et dernière soumission de l'agence. Sans validation du logo cette semaine, le guide de marque complet, les supports print, le site web et les réseaux sociaux restent bloqués. Elyssa animera la réunion et présentera les options.</div>
-      </div>
-    </div>
-
-    <div class="decision">
-      <div class="decision-icon">📝</div>
-      <div class="decision-body">
-        <div class="decision-row">
-          <div class="decision-title">Contrat site web — Signature (DataSurf / Rached)</div>
-          <div class="urgency now">Semaine du 28 avr</div>
+        <div id="list-devis">
+          <div class="check-item" data-id="dv-1">
+            <input type="checkbox" class="chk" id="chk-dv1" onchange="onCheck(this,'dv-1')">
+            <div class="check-body">
+              <div class="check-row">
+                <label class="check-title" for="chk-dv1">Devis Menuiserie — Chantier Restaurant</label>
+                <span class="utag u">avant 30 avr</span>
+              </div>
+              <div class="ez ez-l check-note" contenteditable="true" data-key="n-dv1" data-ph="Ajouter une note…"></div>
+            </div>
+          </div>
+          <div class="check-item" data-id="dv-2">
+            <input type="checkbox" class="chk" id="chk-dv2" onchange="onCheck(this,'dv-2')">
+            <div class="check-body">
+              <div class="check-row">
+                <label class="check-title" for="chk-dv2">Devis Linge & Vaisselles — Dar Saad</label>
+                <span class="utag w">avant 5 mai</span>
+              </div>
+              <div class="ez ez-l check-note" contenteditable="true" data-key="n-dv2" data-ph="Ajouter une note…"></div>
+            </div>
+          </div>
         </div>
-        <div class="decision-desc">Le scope Phase I est défini et validé techniquement. La signature du contrat débloque le développement du site et fixe la livraison à septembre 2026. Sans ce contrat, l'ouverture numérique est à risque. Une relecture du contrat par Elyssa est disponible.</div>
+        <button class="add-btn" onclick="addCheck('list-devis','dv','cnt-devis')">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter un devis
+        </button>
       </div>
-    </div>
 
-    <div class="decision mild">
-      <div class="decision-icon" style="background: var(--amber-pale);">📲</div>
-      <div class="decision-body">
-        <div class="decision-row">
-          <div class="decision-title">Lancement Instagram — Feu vert de démarrage</div>
-          <div class="urgency wk">Avant mi-mai</div>
-        </div>
-        <div class="decision-desc">Le contenu du tournage Phase I est prêt. L'équipe peut lancer le compte avec la stratégie "behind the oranges / construction storytelling". Objectif : 1 000 abonnés avant l'ouverture. Votre feu vert est nécessaire avant publication.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════
-       BUDGET & FINANCE
-  ══════════════════════════════════════════════ -->
-  <div class="sec-mb">
-    <div class="sec-head">
-      <div class="sec-title">Investissement & Budget</div>
-      <div class="sec-line"></div>
-    </div>
-
-    <div class="g2">
-      <!-- Budget overview -->
-      <div class="card">
+      <!-- FACTURES À APPROUVER -->
+      <div class="action-card">
         <div class="card-accent ca-terra"></div>
-        <div class="card-title">Vue d'ensemble financière</div>
-
-        <div class="budget-pair">
-          <div>
-            <div class="b-lbl">Budget total approuvé</div>
-            <div class="b-num">850K <span class="b-unit">TND</span></div>
+        <div class="ac-header">
+          <div class="ac-label">Factures à approuver</div>
+          <div class="ac-count" id="cnt-fact"></div>
+        </div>
+        <div id="list-fact">
+          <div class="check-item" data-id="fa-1">
+            <input type="checkbox" class="chk" id="chk-fa1" onchange="onCheck(this,'fa-1')">
+            <div class="check-body">
+              <div class="check-row">
+                <label class="check-title" for="chk-fa1">Facture Électricité — Phase 1 Chantier</label>
+                <span class="utag u">avant 28 avr</span>
+              </div>
+              <div class="ez ez-l check-note" contenteditable="true" data-key="n-fa1" data-ph="Ajouter une note…"></div>
+            </div>
           </div>
-          <div>
-            <div class="b-lbl">Disponible non-engagé</div>
-            <div class="b-num" style="color: var(--sage);">272K <span class="b-unit">TND</span></div>
+          <div class="check-item" data-id="fa-2">
+            <input type="checkbox" class="chk" id="chk-fa2" onchange="onCheck(this,'fa-2')">
+            <div class="check-body">
+              <div class="check-row">
+                <label class="check-title" for="chk-fa2">Facture Décorateur — Première tranche</label>
+                <span class="utag w">avant 5 mai</span>
+              </div>
+              <div class="ez ez-l check-note" contenteditable="true" data-key="n-fa2" data-ph="Ajouter une note…"></div>
+            </div>
           </div>
         </div>
-
-        <div class="bbar-wrap">
-          <div class="bbar-meta">
-            <span><span class="bbar-dot" style="background:var(--terra);"></span>Décaissé</span>
-            <strong>390 K TND &nbsp;(46%)</strong>
-          </div>
-          <div class="track"><div class="fill fill-terra" data-w="46"></div></div>
-        </div>
-
-        <div class="bbar-wrap">
-          <div class="bbar-meta">
-            <span><span class="bbar-dot" style="background:var(--gold);"></span>Engagé non-décaissé</span>
-            <strong>188 K TND &nbsp;(22%)</strong>
-          </div>
-          <div class="track"><div class="fill fill-gold" data-w="22"></div></div>
-        </div>
-
-        <div class="bbar-wrap">
-          <div class="bbar-meta">
-            <span><span class="bbar-dot" style="background:var(--sage);"></span>Libre</span>
-            <strong>272 K TND &nbsp;(32%)</strong>
-          </div>
-          <div class="track"><div class="fill fill-sage" data-w="32"></div></div>
-        </div>
-
-        <div class="gold-rule"></div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px;">
-          <div>
-            <div class="b-lbl">Dernier décaissement</div>
-            <div style="font-size:13px;font-weight:600;color:var(--text);">23 avril 2026</div>
-          </div>
-          <div>
-            <div class="b-lbl">Prochain décaissement prévu</div>
-            <div style="font-size:13px;font-weight:600;color:var(--amber);">Mai 2026</div>
-          </div>
-        </div>
+        <button class="add-btn" onclick="addCheck('list-fact','fa','cnt-fact')">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter une facture
+        </button>
       </div>
 
-      <!-- Répartition par pilier -->
-      <div class="card">
+      <!-- CONTRATS À SIGNER -->
+      <div class="action-card">
+        <div class="card-accent ca-olive"></div>
+        <div class="ac-header">
+          <div class="ac-label">Contrats à signer</div>
+          <div class="ac-count" id="cnt-cont"></div>
+        </div>
+        <div id="list-cont">
+          <div class="check-item" data-id="co-1">
+            <input type="checkbox" class="chk" id="chk-co1" onchange="onCheck(this,'co-1')">
+            <div class="check-body">
+              <div class="check-row">
+                <label class="check-title" for="chk-co1">Contrat Site Web — DataSurf / Rached</label>
+                <span class="utag u">sem. 28 avr</span>
+              </div>
+              <div class="ez ez-l check-note" contenteditable="true" data-key="n-co1" data-ph="Ajouter une note… (ex : contrats imprimés sur votre bureau)"></div>
+            </div>
+          </div>
+          <div class="check-item" data-id="co-2">
+            <input type="checkbox" class="chk" id="chk-co2" onchange="onCheck(this,'co-2')">
+            <div class="check-body">
+              <div class="check-row">
+                <label class="check-title" for="chk-co2">Contrat Décorateur Intérieur — Dar Saad</label>
+                <span class="utag w">avant 10 mai</span>
+              </div>
+              <div class="ez ez-l check-note" contenteditable="true" data-key="n-co2" data-ph="Ajouter une note…"></div>
+            </div>
+          </div>
+        </div>
+        <button class="add-btn" onclick="addCheck('list-cont','co','cnt-cont')">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter un contrat
+        </button>
+      </div>
+
+      <!-- RÉUNIONS À CONFIRMER -->
+      <div class="action-card">
         <div class="card-accent ca-gold"></div>
-        <div class="card-title">Répartition budget par pilier (K TND · illustratif)</div>
-
-        <div class="barchart">
-          <div class="barcol">
-            <div class="barblock" style="background:var(--terra);height:0;" data-h="80"></div>
-            <div class="barcol-label">DÉGUSTER</div>
-          </div>
-          <div class="barcol">
-            <div class="barblock" style="background:var(--sage);height:0;" data-h="22"></div>
-            <div class="barcol-label">SE DÉTENDRE</div>
-          </div>
-          <div class="barcol">
-            <div class="barblock" style="background:var(--gold);height:0;" data-h="58"></div>
-            <div class="barcol-label">SÉJOURNER</div>
-          </div>
-          <div class="barcol">
-            <div class="barblock" style="background:var(--olive-mid);height:0;" data-h="18"></div>
-            <div class="barcol-label">S'ÉVADER</div>
-          </div>
-          <div class="barcol">
-            <div class="barblock" style="background:var(--text-muted);height:0;" data-h="38"></div>
-            <div class="barcol-label">DIGITAL &amp; BRAND</div>
-          </div>
-          <div class="barcol">
-            <div class="barblock" style="background:var(--amber);height:0;" data-h="44"></div>
-            <div class="barcol-label">INFRA &amp; JARDIN</div>
-          </div>
+        <div class="ac-header">
+          <div class="ac-label">Réunions à confirmer</div>
+          <div class="ac-count" id="cnt-reun"></div>
         </div>
+        <div id="list-reun">
 
-        <div class="gold-rule" style="margin-top:20px;"></div>
+          <div class="check-item" data-id="re-1">
+            <input type="checkbox" class="chk" id="chk-re1" onchange="onCheck(this,'re-1')">
+            <div class="check-body">
+              <div class="check-row">
+                <label class="check-title" for="chk-re1">Réunion logo — Décision finale</label>
+                <span class="utag u">28 avr</span>
+              </div>
+              <div class="meeting-proposed">Proposé : Lundi 28 avril — heure à confirmer par Lilia</div>
+              <div class="meeting-btns">
+                <button class="btn-meet c" onclick="setMeet(this,'re-1','c')">✓ Confirmer</button>
+                <button class="btn-meet r" onclick="setMeet(this,'re-1','r')">✗ Refuser</button>
+                <button class="btn-meet k" onclick="toggleCtr(this,'re-1')">↔ Proposer autre</button>
+              </div>
+              <div class="counter-zone" id="ctr-re-1">
+                <input type="text" class="counter-input" placeholder="Ex : Mercredi 30 avril, 10h00" oninput="saveCtr('re-1',this.value)">
+              </div>
+              <div class="ez ez-l check-note" contenteditable="true" data-key="n-re1" data-ph="Ajouter une note…"></div>
+            </div>
+          </div>
 
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px;">
-          <div>
-            <div class="b-lbl">Devis reçus</div>
-            <div style="font-size:13px;font-weight:600;color:var(--text);">11 devis</div>
+          <div class="check-item" data-id="re-2">
+            <input type="checkbox" class="chk" id="chk-re2" onchange="onCheck(this,'re-2')">
+            <div class="check-body">
+              <div class="check-row">
+                <label class="check-title" for="chk-re2">Signature contrat site web — DataSurf</label>
+                <span class="utag u">sem. 28 avr</span>
+              </div>
+              <div class="meeting-proposed">En attente de disponibilités — relecture Mme Hafsia requise en amont</div>
+              <div class="meeting-btns">
+                <button class="btn-meet c" onclick="setMeet(this,'re-2','c')">✓ Confirmer</button>
+                <button class="btn-meet r" onclick="setMeet(this,'re-2','r')">✗ Refuser</button>
+                <button class="btn-meet k" onclick="toggleCtr(this,'re-2')">↔ Proposer autre</button>
+              </div>
+              <div class="counter-zone" id="ctr-re-2">
+                <input type="text" class="counter-input" placeholder="Ex : Jeudi 1er mai, 10h00" oninput="saveCtr('re-2',this.value)">
+              </div>
+              <div class="ez ez-l check-note" contenteditable="true" data-key="n-re2" data-ph="Ajouter une note…"></div>
+            </div>
           </div>
-          <div>
-            <div class="b-lbl">Contrats signés</div>
-            <div style="font-size:13px;font-weight:600;color:var(--text);">7 contrats</div>
+
+          <div class="check-item" data-id="re-3">
+            <input type="checkbox" class="chk" id="chk-re3" onchange="onCheck(this,'re-3')">
+            <div class="check-body">
+              <div class="check-row">
+                <label class="check-title" for="chk-re3">Réunion restaurateur — Déguster</label>
+                <span class="utag w">18 mai</span>
+              </div>
+              <div class="meeting-proposed">Proposé : Dimanche 18 mai</div>
+              <div class="meeting-btns">
+                <button class="btn-meet c" onclick="setMeet(this,'re-3','c')">✓ Confirmer</button>
+                <button class="btn-meet r" onclick="setMeet(this,'re-3','r')">✗ Refuser</button>
+                <button class="btn-meet k" onclick="toggleCtr(this,'re-3')">↔ Proposer autre</button>
+              </div>
+              <div class="counter-zone" id="ctr-re-3">
+                <input type="text" class="counter-input" placeholder="Ex : Samedi 17 mai, 11h00" oninput="saveCtr('re-3',this.value)">
+              </div>
+              <div class="ez ez-l check-note" contenteditable="true" data-key="n-re3" data-ph="Ajouter une note…"></div>
+            </div>
           </div>
-          <div>
-            <div class="b-lbl">Factures en attente</div>
-            <div style="font-size:13px;font-weight:600;color:var(--amber);">4 en cours</div>
-          </div>
+
         </div>
+        <button class="add-btn" onclick="addMeeting('list-reun','cnt-reun')">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter une réunion
+        </button>
       </div>
-    </div>
+
+    </div><!-- /action-grid -->
   </div>
 
-  <!-- ══════════════════════════════════════════════
-       4 PILLARS
-  ══════════════════════════════════════════════ -->
+  <!-- ══════════════════════════════════════════════════════
+       III. AVANCEMENTS PROJETS
+  ══════════════════════════════════════════════════════ -->
   <div class="sec-mb">
     <div class="sec-head">
-      <div class="sec-title">Avancement des 4 piliers</div>
+      <div class="sec-title">Avancements projets</div>
       <div class="sec-line"></div>
     </div>
 
-    <div class="g4">
+    <!-- Investissement placeholder -->
+    <div class="invest-card">
+      <div class="card-accent ca-gold"></div>
+      <div class="invest-left">
+        <div class="card-title">Investissement & Dépenses</div>
+        <div class="invest-desc">
+          Le suivi des investissements et dépenses est géré dans le fichier Google Sheets — colonnes Fournisseur, Prix HT, Prix TTC. Consultez-le pour la répartition par poste et l'évolution hebdomadaire des engagements.
+        </div>
+        <a class="invest-link" href="https://docs.google.com/spreadsheets/d/1KAwKfXzO7M3fsYTfOcoG6a07qK9hQ3GgdLNWWkQkiwA/edit?usp=sharing" target="_blank">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+            <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          Suivi investissements — Google Sheets
+        </a>
+        <div style="margin-top:12px;">
+          <div class="ez ez-l" contenteditable="true" data-key="invest-note"
+               data-ph="Commentaire sur l'évolution des dépenses cette semaine — remarques utiles pour Lilia et Mme Hafsia…"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Domaine Agrumia overarching pillar -->
+    <div class="pillar-agrumia">
+      <div>
+        <div class="p-icon">🍋</div>
+        <div class="p-name">Domaine Agrumia</div>
+        <div class="p-sub">Général · Logo · Site · Identité</div>
+        <span class="pill amber">En cours</span>
+      </div>
+      <div>
+        <div class="p-narr-label" style="margin-top:4px;">État global</div>
+        <div class="ez ez-d" contenteditable="true" data-key="av-agrumia"
+             data-ph="Vue d'ensemble du projet — logo en validation (28 avr), contrat site web à signer, identité visuelle, stratégie marketing et audiences validées…"></div>
+      </div>
+    </div>
+
+    <!-- 4 Pillar cards -->
+    <div class="g2">
+
       <div class="pillar-card">
-        <div class="p-icon">🍽</div>
-        <div class="p-name">Déguster</div>
-        <div class="p-sub">Restaurant</div>
-        <div style="margin-bottom:12px;"><span class="pill amber">Chantier en cours</span></div>
-        <div class="p-prog-row"><span>Rénovation</span><strong>52%</strong></div>
-        <div class="p-track"><div class="p-fill" style="background:var(--terra);" data-w="52"></div></div>
-        <div class="p-next"><strong>Prochain jalon :</strong><br>Menuiserie & carrelage — fin mai</div>
+        <div class="p-status-row">
+          <div>
+            <div class="p-icon">🏡</div>
+            <div class="p-name">Séjourner</div>
+            <div class="p-sub">Gîte Dar Saad</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="pill amber">Chantier actif</span><br>
+            <span class="p-active-tag" style="margin-top:5px;display:inline-block;">Actif cette semaine</span>
+          </div>
+        </div>
+        <div class="p-narr-label">État global</div>
+        <div class="ez ez-l" contenteditable="true" data-key="av-sejour"
+             data-ph="Rénovation Dar Saad — planning chantier, fournisseurs actifs, état d'avancement, prochaines étapes…"></div>
       </div>
 
       <div class="pillar-card">
-        <div class="p-icon">🧖</div>
-        <div class="p-name">Se Détendre</div>
-        <div class="p-sub">Wellness & Spa</div>
-        <div style="margin-bottom:12px;"><span class="pill red">À démarrer</span></div>
-        <div class="p-prog-row"><span>Rénovation</span><strong>8%</strong></div>
-        <div class="p-track"><div class="p-fill" style="background:var(--sage);" data-w="8"></div></div>
-        <div class="p-next"><strong>Prochain jalon :</strong><br>Validation offre wellness — mai</div>
+        <div class="p-status-row">
+          <div>
+            <div class="p-icon">🧖</div>
+            <div class="p-name">Se Détendre</div>
+            <div class="p-sub">Wellness & Spa</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="pill amber">Rénovation en cours</span><br>
+            <span class="p-active-tag" style="margin-top:5px;display:inline-block;">Actif cette semaine</span>
+          </div>
+        </div>
+        <div class="p-narr-label">État global</div>
+        <div class="ez ez-l" contenteditable="true" data-key="av-detente"
+             data-ph="Wellness — rénovation en cours, offre en définition, devis à valider, prochaines étapes…"></div>
       </div>
 
-      <div class="pillar-card">
-        <div class="p-icon">🏡</div>
-        <div class="p-name">Séjourner</div>
-        <div class="p-sub">Gîte Dar Saad</div>
-        <div style="margin-bottom:12px;"><span class="pill amber">Chantier en cours</span></div>
-        <div class="p-prog-row"><span>Rénovation</span><strong>38%</strong></div>
-        <div class="p-track"><div class="p-fill" style="background:var(--gold);" data-w="38"></div></div>
-        <div class="p-next"><strong>Prochain jalon :</strong><br>Plomberie & électricité — fin juin</div>
+      <div class="pillar-card dim">
+        <div class="p-status-row">
+          <div>
+            <div class="p-icon">🍽</div>
+            <div class="p-name">Déguster</div>
+            <div class="p-sub">Restaurant</div>
+          </div>
+          <span class="pill muted">Conception</span>
+        </div>
+        <div class="p-narr-label">État global</div>
+        <div class="ez ez-l" contenteditable="true" data-key="av-deguste"
+             data-ph="Chantier non démarré — offre en conception, réunion restaurateur prévue le 18 mai…"></div>
       </div>
 
-      <div class="pillar-card">
-        <div class="p-icon">🌿</div>
-        <div class="p-name">S'Évader</div>
-        <div class="p-sub">Retraites & Événements</div>
-        <div style="margin-bottom:12px;"><span class="pill green">Conception OK</span></div>
-        <div class="p-prog-row"><span>Conception offre</span><strong>65%</strong></div>
-        <div class="p-track"><div class="p-fill" style="background:var(--olive-mid);" data-w="65"></div></div>
-        <div class="p-next"><strong>Prochain jalon :</strong><br>Grille tarifaire événements — mai</div>
+      <div class="pillar-card dim">
+        <div class="p-status-row">
+          <div>
+            <div class="p-icon">🌿</div>
+            <div class="p-name">S'Évader</div>
+            <div class="p-sub">Retraites & Événements</div>
+          </div>
+          <span class="pill muted">Conception</span>
+        </div>
+        <div class="p-narr-label">État global</div>
+        <div class="ez ez-l" contenteditable="true" data-key="av-evader"
+             data-ph="Offre en conception — grille tarifaire et programmes à définir, team building, retraites…"></div>
       </div>
+
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════════════
-       TIMELINE
-  ══════════════════════════════════════════════ -->
+  <!-- ══════════════════════════════════════════════════════
+       IV. PROCHAINES ÉTAPES
+  ══════════════════════════════════════════════════════ -->
   <div class="sec-mb">
     <div class="sec-head">
-      <div class="sec-title">Feuille de route & Jalons</div>
+      <div class="sec-title">Prochaines étapes</div>
       <div class="sec-line"></div>
-    </div>
-
-    <div class="card" style="margin-bottom:22px;">
-      <div class="card-title">Timeline globale du projet</div>
-      <div style="position:relative;">
-        <div class="tl-track"><div class="tl-progress"></div></div>
-        <div class="tl-row">
-
-          <div class="tl-node">
-            <div class="tl-dot done"></div>
-            <div class="tl-lbl">Lancement<br>projet</div>
-            <div class="tl-date">Jan 2026</div>
-          </div>
-
-          <div class="tl-node">
-            <div class="tl-dot current"></div>
-            <div class="tl-lbl active">Fondation<br>& Chantier</div>
-            <div class="tl-date" style="color:var(--terra);">← Maintenant</div>
-          </div>
-
-          <div class="tl-node">
-            <div class="tl-dot"></div>
-            <div class="tl-lbl">Logo &<br>Identité</div>
-            <div class="tl-date">28 Avr</div>
-          </div>
-
-          <div class="tl-node">
-            <div class="tl-dot"></div>
-            <div class="tl-lbl">Contrat<br>site web</div>
-            <div class="tl-date">Mai 2026</div>
-          </div>
-
-          <div class="tl-node">
-            <div class="tl-dot"></div>
-            <div class="tl-lbl">Tournage<br>Phase II</div>
-            <div class="tl-date">Juin 2026</div>
-          </div>
-
-          <div class="tl-node">
-            <div class="tl-dot key"></div>
-            <div class="tl-lbl key">Ouverture<br>Restaurant</div>
-            <div class="tl-date">Sept 2026</div>
-          </div>
-
-          <div class="tl-node">
-            <div class="tl-dot"></div>
-            <div class="tl-lbl">Tournage<br>Phase III</div>
-            <div class="tl-date">Oct/Nov 2026</div>
-          </div>
-
-          <div class="tl-node">
-            <div class="tl-dot key" style="width:20px;height:20px;border-color:var(--terra-light);"></div>
-            <div class="tl-lbl" style="color:var(--terra-light);font-weight:600;">Ouverture<br>Complète</div>
-            <div class="tl-date">Q1 2027</div>
-          </div>
-
-        </div>
-      </div>
     </div>
 
     <div class="g2">
+
+      <!-- Jalons critiques avec responsabilités -->
       <div class="card">
         <div class="card-accent ca-terra"></div>
         <div class="card-title">Prochains jalons critiques</div>
         <div class="m-list">
+
           <div class="m-item">
             <div class="m-date"><div class="m-day">28</div><div class="m-mon">Avr</div></div>
             <div class="m-vline"></div>
             <div class="m-body">
               <div class="m-title">Réunion logo — Décision finale</div>
-              <div class="m-desc">3ème soumission agence — validation requise de Lilia</div>
+              <div class="m-desc">3ème soumission agence — choix définitif</div>
             </div>
-            <span class="pill amber" style="margin-left:auto;white-space:nowrap;">Cette semaine</span>
-          </div>
-
-          <div class="m-item">
-            <div class="m-date"><div class="m-day">30</div><div class="m-mon">Avr</div></div>
-            <div class="m-vline"></div>
-            <div class="m-body">
-              <div class="m-title">Benchmark concurrentiel</div>
-              <div class="m-desc">Analyse 10+ propriétés similaires — livraison Elyssa</div>
+            <div class="m-resp-wrap">
+              <span class="pill amber" style="font-size:9px;padding:2px 10px;">Cette semaine</span>
+              <span class="m-resp"><strong>Lilia</strong> — confirmer date & heure</span>
             </div>
-            <span class="pill amber" style="margin-left:auto;white-space:nowrap;">En cours</span>
           </div>
 
           <div class="m-item">
@@ -1148,9 +1115,38 @@
             <div class="m-vline"></div>
             <div class="m-body">
               <div class="m-title">Contrat site web — Signature</div>
-              <div class="m-desc">Scope Phase I validé — débloque tout le développement</div>
+              <div class="m-desc">Débloque le développement — livraison sept 2026</div>
             </div>
-            <span class="pill red" style="margin-left:auto;white-space:nowrap;">À signer</span>
+            <div class="m-resp-wrap">
+              <span class="pill red" style="font-size:9px;padding:2px 10px;">Urgent</span>
+              <span class="m-resp"><strong>Mme Hafsia</strong> — relecture & pré-approbation</span>
+            </div>
+          </div>
+
+          <div class="m-item">
+            <div class="m-date"><div class="m-day">30</div><div class="m-mon">Avr</div></div>
+            <div class="m-vline"></div>
+            <div class="m-body">
+              <div class="m-title">Benchmark concurrentiel</div>
+              <div class="m-desc">Analyse 10+ propriétés similaires</div>
+            </div>
+            <div class="m-resp-wrap">
+              <span class="pill amber" style="font-size:9px;padding:2px 10px;">En cours</span>
+              <span class="m-resp"><strong>Elyssa</strong> — livraison</span>
+            </div>
+          </div>
+
+          <div class="m-item">
+            <div class="m-date"><div class="m-day">18</div><div class="m-mon">Mai</div></div>
+            <div class="m-vline"></div>
+            <div class="m-body">
+              <div class="m-title">Réunion restaurateur — Déguster</div>
+              <div class="m-desc">Cadrage offre, coordination cuisine</div>
+            </div>
+            <div class="m-resp-wrap">
+              <span class="pill green" style="font-size:9px;padding:2px 10px;">Planifié</span>
+              <span class="m-resp"><strong>Elyssa</strong> — organiser</span>
+            </div>
           </div>
 
           <div class="m-item">
@@ -1158,114 +1154,37 @@
             <div class="m-vline"></div>
             <div class="m-body">
               <div class="m-title">Tournage Phase II — Chantier</div>
-              <div class="m-desc">Making-of construction, contenu "behind the scenes"</div>
+              <div class="m-desc">Making-of construction, behind the scenes</div>
             </div>
-            <span class="pill green" style="margin-left:auto;white-space:nowrap;">Planifié</span>
+            <div class="m-resp-wrap">
+              <span class="pill green" style="font-size:9px;padding:2px 10px;">Planifié</span>
+              <span class="m-resp"><strong>Elyssa</strong> — coordonner & superviser</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Jalons accomplis — liste vide éditable -->
+      <div class="card">
+        <div class="card-accent ca-sage"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+          <div class="card-title" style="margin-bottom:0;">Jalons accomplis</div>
+          <button onclick="addAccompli()" style="display:flex;align-items:center;gap:5px;padding:5px 12px;
+            border:1px solid var(--border);border-radius:20px;font-size:10.5px;
+            color:var(--terra);cursor:pointer;background:white;font-family:'Outfit',sans-serif;
+            font-weight:500;transition:background .15s;" onmouseover="this.style.background='var(--cream)'" onmouseout="this.style.background='white'">
+            <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Ajouter
+          </button>
+        </div>
+        <div id="accompli-list">
+          <div class="empty-state" id="acc-empty">
+            Aucun jalon enregistré — cliquez sur "Ajouter" pour documenter vos réalisations des 6 derniers mois.
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-accent ca-sage"></div>
-        <div class="card-title">Jalons accomplis</div>
-        <div class="m-list">
-          <div class="m-item">
-            <div class="m-date"><div class="m-day">24</div><div class="m-mon">Avr</div></div>
-            <div class="m-vline"></div>
-            <div class="m-body">
-              <div class="m-title">Tournage Phase I — Jardins & Orangers</div>
-              <div class="m-desc">Shoot photo & vidéo terminé aujourd'hui</div>
-            </div>
-            <span class="pill green" style="margin-left:auto;white-space:nowrap;">Fait ✓</span>
-          </div>
-
-          <div class="m-item">
-            <div class="m-date"><div class="m-day">23</div><div class="m-mon">Avr</div></div>
-            <div class="m-vline"></div>
-            <div class="m-body">
-              <div class="m-title">Domaines .tn & .com validés</div>
-              <div class="m-desc">Noms de domaine enregistrés — identité numérique posée</div>
-            </div>
-            <span class="pill green" style="margin-left:auto;white-space:nowrap;">Fait ✓</span>
-          </div>
-
-          <div class="m-item">
-            <div class="m-date"><div class="m-day">23</div><div class="m-mon">Avr</div></div>
-            <div class="m-vline"></div>
-            <div class="m-body">
-              <div class="m-title">Scope digital Phase I finalisé</div>
-              <div class="m-desc">8 pages, réservations, Konnect + Stripe — cadré</div>
-            </div>
-            <span class="pill green" style="margin-left:auto;white-space:nowrap;">Fait ✓</span>
-          </div>
-
-          <div class="m-item">
-            <div class="m-date"><div class="m-day">Avr</div><div class="m-mon">2026</div></div>
-            <div class="m-vline"></div>
-            <div class="m-body">
-              <div class="m-title">Stratégie marketing & 4 audiences validées</div>
-              <div class="m-desc">Créatifs, Résidents Tunis, Entreprises, Touristes</div>
-            </div>
-            <span class="pill green" style="margin-left:auto;white-space:nowrap;">Fait ✓</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════
-       MATURITÉ PAR DOMAINE
-  ══════════════════════════════════════════════ -->
-  <div class="sec-mb">
-    <div class="sec-head">
-      <div class="sec-title">Maturité par domaine</div>
-      <div class="sec-line"></div>
-      <div class="sec-aside" style="color:var(--text-muted);">
-        <span style="color:var(--sage);">●</span> Fait &nbsp;
-        <span style="color:var(--amber);">●</span> En cours &nbsp;
-        <span style="color:var(--rose);">●</span> À faire
-      </div>
-    </div>
-
-    <div class="g3">
-      <div class="card">
-        <div class="card-accent ca-terra"></div>
-        <div class="card-title">Marketing & Identité</div>
-        <div class="r-item"><div class="r-dot g"></div><div class="r-lbl">Stratégie marketing</div><div class="r-status">Validée</div></div>
-        <div class="r-item"><div class="r-dot g"></div><div class="r-lbl">Tournage Phase I (jardins)</div><div class="r-status">Terminé</div></div>
-        <div class="r-item"><div class="r-dot a"></div><div class="r-lbl">Logo & identité visuelle</div><div class="r-status">28 avr ↗</div></div>
-        <div class="r-item"><div class="r-dot a"></div><div class="r-lbl">Benchmark concurrentiel</div><div class="r-status">Fin avril</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Compte Instagram</div><div class="r-status">À lancer</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Kit presse</div><div class="r-status">À faire</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Google Business Profile</div><div class="r-status">À créer</div></div>
-        <div class="r-item"><div class="r-dot a"></div><div class="r-lbl">Partenariats Lamiri, W.A.H, Fichier Caché</div><div class="r-status">En négociation</div></div>
-      </div>
-
-      <div class="card">
-        <div class="card-accent ca-sage"></div>
-        <div class="card-title">Digital & Technologie</div>
-        <div class="r-item"><div class="r-dot g"></div><div class="r-lbl">Domaines .tn & .com</div><div class="r-status">Enregistrés</div></div>
-        <div class="r-item"><div class="r-dot g"></div><div class="r-lbl">Scope site web Phase I</div><div class="r-status">Défini</div></div>
-        <div class="r-item"><div class="r-dot a"></div><div class="r-lbl">Contrat site web</div><div class="r-status">À signer</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Site web bilingue (8 pages)</div><div class="r-status">Sept 2026</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Réservation restaurant (Konnect)</div><div class="r-status">Sept 2026</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Réservation gîte (Konnect + Stripe)</div><div class="r-status">Sept 2026</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Sync OTA Booking.com / Airbnb</div><div class="r-status">Q1 2027</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Newsletter (2 listes FR + EN)</div><div class="r-status">Été 2026</div></div>
-      </div>
-
-      <div class="card">
-        <div class="card-accent ca-amber"></div>
-        <div class="card-title">Juridique, RH & Admin</div>
-        <div class="r-item"><div class="r-dot a"></div><div class="r-lbl">RNE / Matricule fiscal</div><div class="r-status">En cours</div></div>
-        <div class="r-item"><div class="r-dot a"></div><div class="r-lbl">Licences restaurant</div><div class="r-status">En cours</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Licence activité touristique</div><div class="r-status">À obtenir</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Assurances multi-risques</div><div class="r-status">À souscrire</div></div>
-        <div class="r-item"><div class="r-dot a"></div><div class="r-lbl">Contrats fournisseurs chantier</div><div class="r-status">7/11 signés</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Plan RH & recrutement</div><div class="r-status">Avant juil</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Grille salariale</div><div class="r-status">À finaliser</div></div>
-        <div class="r-item"><div class="r-dot r"></div><div class="r-lbl">Fiches de poste</div><div class="r-status">À rédiger</div></div>
-      </div>
     </div>
   </div>
 
@@ -1273,26 +1192,392 @@
   <div class="footer">
     <div class="footer-left">
       Domaine Agrumia — Khelidia, Tunisie<br>
-      <span style="font-size:10px;">Tableau mis à jour chaque vendredi par Elyssa &nbsp;·&nbsp; Données illustratives — à connecter aux sources Notion & Finance</span>
+      <span style="font-size:10px;">Tableau éditable · modifications sauvegardées localement · mis à jour chaque semaine par Elyssa</span>
     </div>
     <div class="footer-right">Entre les orangers, tout pousse.</div>
   </div>
 
-</div>
+</div><!-- /wrap -->
 
 <script>
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      // Budget & pillar fill bars
-      document.querySelectorAll('.fill[data-w], .p-fill[data-w]').forEach(el => {
-        el.style.width = el.dataset.w + '%';
-      });
-      // Bar chart columns
-      document.querySelectorAll('.barblock[data-h]').forEach(el => {
-        el.style.height = el.dataset.h + 'px';
-      });
-    }, 380);
+/* ═══════════════════════════════════════
+   COUNTDOWN & DATE
+═══════════════════════════════════════ */
+(function(){
+  const months = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const today = new Date();
+  document.getElementById('today-date').textContent =
+    today.getDate() + ' ' + months[today.getMonth()] + ' ' + today.getFullYear();
+
+  // Monday of current week
+  const dow = today.getDay(); // 0=Sun
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - ((dow + 6) % 7));
+  document.getElementById('week-date').textContent =
+    monday.getDate() + ' ' + months[monday.getMonth()] + ' ' + monday.getFullYear();
+
+  // Countdown to Sept 15 2026
+  const target = new Date('2026-09-15T00:00:00');
+  const now    = new Date(); now.setHours(0,0,0,0);
+  const days   = Math.ceil((target - now) / 86400000);
+  document.getElementById('cdown').textContent = days > 0 ? days : 0;
+})();
+
+/* ═══════════════════════════════════════
+   LOCALSTORAGE HELPERS
+═══════════════════════════════════════ */
+const LS = {
+  get(k, def) { try { const v = localStorage.getItem('agr_'+k); return v!==null ? JSON.parse(v) : def; } catch(e){ return def; } },
+  set(k, v)   { try { localStorage.setItem('agr_'+k, JSON.stringify(v)); } catch(e){} }
+};
+
+/* ═══════════════════════════════════════
+   EDITABLE ZONES — AUTO-SAVE
+═══════════════════════════════════════ */
+function initEZ() {
+  document.querySelectorAll('[contenteditable][data-key]').forEach(el => {
+    const saved = LS.get('ez_'+el.dataset.key, null);
+    if (saved !== null) el.innerHTML = saved;
+    el.addEventListener('input', () => LS.set('ez_'+el.dataset.key, el.innerHTML));
   });
+}
+
+/* ═══════════════════════════════════════
+   CHECKBOX LOGIC
+═══════════════════════════════════════ */
+function onCheck(chk, id) {
+  const item = chk.closest('.check-item');
+  item.classList.toggle('done', chk.checked);
+  LS.set('chk_'+id, chk.checked);
+  refreshCounts();
+}
+
+function restoreChecks() {
+  document.querySelectorAll('.check-item[data-id]').forEach(item => {
+    const id  = item.dataset.id;
+    const chk = item.querySelector('.chk');
+    if (chk && LS.get('chk_'+id, false)) {
+      chk.checked = true;
+      item.classList.add('done');
+    }
+  });
+}
+
+/* ═══════════════════════════════════════
+   COUNT REFRESH
+═══════════════════════════════════════ */
+const LIST_MAP = [
+  {list:'list-devis', cnt:'cnt-devis'},
+  {list:'list-fact',  cnt:'cnt-fact'},
+  {list:'list-cont',  cnt:'cnt-cont'},
+  {list:'list-reun',  cnt:'cnt-reun'}
+];
+
+function refreshCounts() {
+  let total = 0, done = 0;
+  LIST_MAP.forEach(({list, cnt}) => {
+    const el   = document.getElementById(list);
+    const cntEl = document.getElementById(cnt);
+    if (!el || !cntEl) return;
+    const t = el.querySelectorAll('.check-item[data-id]').length;
+    const d = el.querySelectorAll('.check-item.done').length;
+    total += t; done += d;
+    const p = t - d;
+    cntEl.textContent = p > 0 ? p + ' en attente' : 'Tout traité ✓';
+    cntEl.style.color = p > 0 ? 'var(--text-muted)' : 'var(--sage)';
+  });
+  const pending = total - done;
+  const sc = document.getElementById('strip-count');
+  const sl = document.getElementById('strip-label');
+  if (sc) sc.textContent = pending;
+  if (sl) sl.textContent = pending === 1 ? 'action en attente' : 'actions en attente';
+}
+
+/* ═══════════════════════════════════════
+   MEETING ACTIONS
+═══════════════════════════════════════ */
+function setMeet(btn, id, status) {
+  const group = btn.closest('.meeting-btns');
+  const prev  = LS.get('meet_'+id, null);
+  group.querySelectorAll('.btn-meet').forEach(b => b.classList.remove('active'));
+  if (prev !== status) {
+    btn.classList.add('active');
+    LS.set('meet_'+id, status);
+  } else {
+    LS.set('meet_'+id, null);
+  }
+}
+
+function toggleCtr(btn, id) {
+  const zone = document.getElementById('ctr-'+id);
+  if (!zone) return;
+  const open = zone.style.display === 'block';
+  zone.style.display = open ? 'none' : 'block';
+  const group = btn.closest('.meeting-btns');
+  group.querySelectorAll('.btn-meet').forEach(b => b.classList.remove('active'));
+  if (!open) { btn.classList.add('active'); LS.set('meet_'+id,'k'); }
+  else LS.set('meet_'+id, null);
+}
+
+function saveCtr(id, val) { LS.set('ctr_'+id, val); }
+
+function restoreMeetings() {
+  document.querySelectorAll('.check-item[data-id]').forEach(item => {
+    const id     = item.dataset.id;
+    const status = LS.get('meet_'+id, null);
+    if (!status) return;
+    const map = {c:'.c', r:'.r', k:'.k'};
+    const sel = map[status];
+    if (sel) {
+      const btn = item.querySelector('.meeting-btns ' + sel);
+      if (btn) btn.classList.add('active');
+    }
+    if (status === 'k') {
+      const zone = document.getElementById('ctr-'+id);
+      if (zone) {
+        zone.style.display = 'block';
+        const inp = zone.querySelector('.counter-input');
+        if (inp) inp.value = LS.get('ctr_'+id, '');
+      }
+    }
+  });
+}
+
+/* ═══════════════════════════════════════
+   ADD CHECKLIST ITEM (generic)
+═══════════════════════════════════════ */
+let seq = 200;
+
+function buildCheckHTML(id, prefix) {
+  const nk = 'n-' + id;
+  return `
+  <div class="check-item" data-id="${id}">
+    <input type="checkbox" class="chk" id="chk-${id}" onchange="onCheck(this,'${id}')">
+    <div class="check-body">
+      <div class="check-row">
+        <label class="check-title" for="chk-${id}"
+               contenteditable="true"
+               style="cursor:text;border:1px dashed transparent;padding:1px 4px;border-radius:3px;"
+               onfocus="this.style.borderColor='rgba(196,98,58,.3)'"
+               onblur="this.style.borderColor='transparent';saveDyn()">Nouveau…</label>
+        <span class="utag w" contenteditable="true" style="cursor:text;"
+              onblur="saveDyn()">avant …</span>
+      </div>
+      <div class="ez ez-l check-note" contenteditable="true"
+           data-key="${nk}" data-ph="Ajouter une note…"></div>
+    </div>
+  </div>`;
+}
+
+function addCheck(listId, prefix, cntId) {
+  const list = document.getElementById(listId);
+  if (!list) return;
+  const id   = prefix + '-' + (++seq);
+  const div  = document.createElement('div');
+  div.innerHTML = buildCheckHTML(id, prefix).trim();
+  const item = div.firstChild;
+  list.appendChild(item);
+
+  // Init editable zone for note
+  const noteEl = item.querySelector('[data-key]');
+  if (noteEl) noteEl.addEventListener('input', () => LS.set('ez_'+noteEl.dataset.key, noteEl.innerHTML));
+
+  // Focus title
+  const title = item.querySelector('.check-title');
+  if (title) { title.focus(); selectAll(title); }
+
+  saveDyn(); refreshCounts();
+}
+
+/* ═══════════════════════════════════════
+   ADD MEETING ITEM
+═══════════════════════════════════════ */
+function buildMeetingHTML(id) {
+  const nk  = 'n-' + id;
+  const cid = 'ctr-' + id;
+  return `
+  <div class="check-item" data-id="${id}">
+    <input type="checkbox" class="chk" id="chk-${id}" onchange="onCheck(this,'${id}')">
+    <div class="check-body">
+      <div class="check-row">
+        <label class="check-title" for="chk-${id}"
+               contenteditable="true" style="cursor:text;border:1px dashed transparent;padding:1px 4px;border-radius:3px;"
+               onfocus="this.style.borderColor='rgba(196,98,58,.3)'"
+               onblur="this.style.borderColor='transparent';saveDyn()">Nouvelle réunion…</label>
+        <span class="utag w" contenteditable="true" style="cursor:text;" onblur="saveDyn()">à confirmer</span>
+      </div>
+      <div class="meeting-proposed" contenteditable="true" style="cursor:text;"
+           onblur="saveDyn()">Proposé : à préciser</div>
+      <div class="meeting-btns">
+        <button class="btn-meet c" onclick="setMeet(this,'${id}','c')">✓ Confirmer</button>
+        <button class="btn-meet r" onclick="setMeet(this,'${id}','r')">✗ Refuser</button>
+        <button class="btn-meet k" onclick="toggleCtr(this,'${id}')">↔ Proposer autre</button>
+      </div>
+      <div class="counter-zone" id="${cid}">
+        <input type="text" class="counter-input" placeholder="Ex : Lundi 4 mai, 10h00" oninput="saveCtr('${id}',this.value)">
+      </div>
+      <div class="ez ez-l check-note" contenteditable="true"
+           data-key="${nk}" data-ph="Ajouter une note…"></div>
+    </div>
+  </div>`;
+}
+
+function addMeeting(listId, cntId) {
+  const list = document.getElementById(listId);
+  if (!list) return;
+  const id  = 're-' + (++seq);
+  const div = document.createElement('div');
+  div.innerHTML = buildMeetingHTML(id).trim();
+  const item = div.firstChild;
+  list.appendChild(item);
+
+  const noteEl = item.querySelector('[data-key]');
+  if (noteEl) noteEl.addEventListener('input', () => LS.set('ez_'+noteEl.dataset.key, noteEl.innerHTML));
+
+  const title = item.querySelector('.check-title');
+  if (title) { title.focus(); selectAll(title); }
+
+  saveDyn(); refreshCounts();
+}
+
+/* ═══════════════════════════════════════
+   DYNAMIC ITEM PERSISTENCE
+═══════════════════════════════════════ */
+const STATICS = {
+  'list-devis': ['dv-1','dv-2'],
+  'list-fact':  ['fa-1','fa-2'],
+  'list-cont':  ['co-1','co-2'],
+  'list-reun':  ['re-1','re-2','re-3']
+};
+
+function saveDyn() {
+  const all = {};
+  Object.keys(STATICS).forEach(listId => {
+    const list = document.getElementById(listId);
+    if (!list) return;
+    const statics = STATICS[listId];
+    const items   = [];
+    list.querySelectorAll('.check-item[data-id]').forEach(item => {
+      const id = item.dataset.id;
+      if (statics.includes(id)) return;
+      const isMeet = !!item.querySelector('.meeting-btns');
+      items.push({
+        id,
+        isMeet,
+        title:    item.querySelector('.check-title')?.textContent?.trim()    || '',
+        urgency:  item.querySelector('.utag')?.textContent?.trim()           || '',
+        proposed: isMeet ? (item.querySelector('.meeting-proposed')?.textContent?.trim() || '') : ''
+      });
+    });
+    if (items.length) all[listId] = items;
+  });
+  LS.set('dyn', all);
+}
+
+function restoreDyn() {
+  const all = LS.get('dyn', {});
+  Object.keys(all).forEach(listId => {
+    all[listId].forEach(d => {
+      const list = document.getElementById(listId);
+      if (!list) return;
+      ++seq;
+      const div = document.createElement('div');
+      div.innerHTML = (d.isMeet ? buildMeetingHTML(d.id) : buildCheckHTML(d.id, d.id.split('-')[0])).trim();
+      const item = div.firstChild;
+
+      // Restore text
+      const title = item.querySelector('.check-title');
+      if (title) title.textContent = d.title || '';
+      const utag = item.querySelector('.utag');
+      if (utag) utag.textContent = d.urgency || '';
+      if (d.isMeet) {
+        const prop = item.querySelector('.meeting-proposed');
+        if (prop) prop.textContent = d.proposed || '';
+      }
+
+      list.appendChild(item);
+
+      // Init note field
+      const noteEl = item.querySelector('[data-key]');
+      if (noteEl) {
+        const saved = LS.get('ez_'+noteEl.dataset.key, null);
+        if (saved) noteEl.innerHTML = saved;
+        noteEl.addEventListener('input', () => LS.set('ez_'+noteEl.dataset.key, noteEl.innerHTML));
+      }
+
+      // Restore check state
+      const chk = item.querySelector('.chk');
+      if (chk && LS.get('chk_'+d.id, false)) { chk.checked = true; item.classList.add('done'); }
+    });
+  });
+}
+
+/* ═══════════════════════════════════════
+   JALONS ACCOMPLIS
+═══════════════════════════════════════ */
+function addAccompli(dateVal, titleVal) {
+  const list     = document.getElementById('accompli-list');
+  const emptyEl  = document.getElementById('acc-empty');
+  if (emptyEl) emptyEl.style.display = 'none';
+
+  const item = document.createElement('div');
+  item.className = 'accompli-item';
+  item.innerHTML = `
+    <input type="text" class="acc-date-in"  placeholder="Avr 2026"       value="${dateVal||''}"  onblur="saveAccomplis()">
+    <input type="text" class="acc-title-in" placeholder="Jalon accompli…" value="${titleVal||''}" onblur="saveAccomplis()">
+    <span class="pill green" style="flex-shrink:0;">Fait ✓</span>
+    <button class="del-btn" onclick="removeAccompli(this)" title="Supprimer">✕</button>
+  `;
+  list.appendChild(item);
+  if (!titleVal) item.querySelector('.acc-title-in')?.focus();
+  saveAccomplis();
+}
+
+function removeAccompli(btn) {
+  btn.closest('.accompli-item')?.remove();
+  const list = document.getElementById('accompli-list');
+  if (!list.querySelector('.accompli-item')) {
+    document.getElementById('acc-empty').style.display = 'block';
+  }
+  saveAccomplis();
+}
+
+function saveAccomplis() {
+  const list  = document.getElementById('accompli-list');
+  const items = [...list.querySelectorAll('.accompli-item')].map(item => ({
+    date:  item.querySelector('.acc-date-in')?.value  || '',
+    title: item.querySelector('.acc-title-in')?.value || ''
+  }));
+  LS.set('accomplis', items);
+}
+
+function restoreAccomplis() {
+  const items = LS.get('accomplis', []);
+  items.forEach(i => addAccompli(i.date, i.title));
+}
+
+/* ═══════════════════════════════════════
+   UTILS
+═══════════════════════════════════════ */
+function selectAll(el) {
+  const r = document.createRange();
+  r.selectNodeContents(el);
+  const s = window.getSelection();
+  s.removeAllRanges();
+  s.addRange(r);
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  restoreDyn();
+  initEZ();
+  restoreChecks();
+  restoreMeetings();
+  restoreAccomplis();
+  refreshCounts();
+});
 </script>
 </body>
 </html>
